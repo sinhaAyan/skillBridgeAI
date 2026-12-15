@@ -1,3 +1,4 @@
+import type { LoginInput, RegisterInput } from "../auth.types";
 import { useContext } from "react";
 import { AuthContext } from "../../../contexts/AuthContext";
 import { login, register, logout } from "../services/auth.api";
@@ -9,13 +10,13 @@ export const useAuth = () => {
         throw new Error("useAuth must be used within an AuthProvider");
     }
 
-    const { user, SetUser, loading, setLoading } = context;
+    const { user, setUser, loading, setLoading } = context;
 
-    const handleLogin = async ({ email, password }) => {
+    const handleLogin = async ({ email, password }: LoginInput) => {
         setLoading(true);
         try {
             const data = await login({ email, password });
-            SetUser(data.user);
+            setUser(data.user);
             setLoading(false);
         } catch (err) {
             setLoading(false);
@@ -23,11 +24,11 @@ export const useAuth = () => {
         }
     }
 
-    const handleRegister = async ({ userName, email, password }) => {
+    const handleRegister = async ({ userName, email, password }: RegisterInput) => {
         setLoading(true);
         try {
             const data = await register({ userName, email, password });
-            SetUser(data.user);
+            setUser(data.user);
             setLoading(false);
         } catch (err) {
             setLoading(false);
@@ -39,7 +40,7 @@ export const useAuth = () => {
         setLoading(true);
         try {
             await logout();
-            SetUser(null);
+            setUser(null);
             setLoading(false);
         } catch (err) {
             setLoading(false);

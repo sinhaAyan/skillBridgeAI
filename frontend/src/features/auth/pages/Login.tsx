@@ -1,3 +1,4 @@
+import type { FormEventHandler } from "react";
 // import React from 'react'
 import { useState } from 'react';
 import { Link } from 'react-router'
@@ -10,7 +11,7 @@ export const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
-    const handleSubmit = async (e) => {
+    const handleSubmit: FormEventHandler<HTMLFormElement> = async (e) => {
         e.preventDefault();
         await handleLogin({ email, password });
     }

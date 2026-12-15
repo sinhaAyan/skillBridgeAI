@@ -1,8 +1,9 @@
-const {Router} = require('express');
+import { Router } from 'express';
+import { authenticate } from '../middlewares/auth.middleware';
+import { registerUserController, loginUserController, logoutUserController,
+    getMeController } from '../controllers/auth.controller';
+
 const authRouter = Router();
-const { authenticate } = require('../middlewares/auth.middleware');
-const { registerUserController, loginUserController, logoutUserController,
-    getMeController } = require('../controllers/auth.controller');
 
 /**
  * @route POST /api/auth/register
@@ -34,4 +35,4 @@ authRouter.get('/get-me', authenticate, getMeController);
 
 
 
-module.exports = authRouter;
+export default authRouter;

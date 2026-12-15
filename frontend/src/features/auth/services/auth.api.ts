@@ -1,3 +1,4 @@
+import type { AuthResponse, LoginInput, RegisterInput } from "../auth.types";
 import axios from 'axios';
 
 // Define the base URL for the API
@@ -9,9 +10,9 @@ const API = axios.create({
     withCredentials: true, // Include credentials (cookies) in the request
 });
 
-export const register = async ({ userName, email, password }) => {
+export const register = async ({ userName, email, password }: RegisterInput) => {
     try {
-        const response = await API.post("/register", {
+        const response = await API.post<AuthResponse>("/register", {
             userName,
             email,
             password
@@ -24,9 +25,9 @@ export const register = async ({ userName, email, password }) => {
     }
 }
 
-export const login = async ({ email, password }) => {
+export const login = async ({ email, password }: LoginInput) => {
     try {
-        const response = await API.post("/login", {
+        const response = await API.post<AuthResponse>("/login", {
             email,
             password
         });
@@ -40,7 +41,7 @@ export const login = async ({ email, password }) => {
 
 export const logout = async () => {
     try {
-        const response = await API.get("/logout");
+        const response = await API.post<{ message: string }>("/logout");
         return response.data;
     } catch (err) {
         console.error("Error logging out user:", err);
@@ -50,7 +51,7 @@ export const logout = async () => {
 
 export const getCurrentUser = async () => {
     try {
-        const response = await API.get("/get-me");
+        const response = await API.get<AuthResponse>("/get-me");
         return response.data;
     } catch (err) {
         console.error("Error fetching current user:", err);

@@ -1,3 +1,4 @@
+import type { FormEventHandler } from "react";
 import { Link } from 'react-router'
 import "../auth.form.scss"
 
@@ -6,7 +7,7 @@ export const Register = () => {
 
   // const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
   }
 
